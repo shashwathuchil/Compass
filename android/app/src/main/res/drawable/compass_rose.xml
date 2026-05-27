@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Outer circle -->
+    <path
+        android:strokeColor="#4064C8FF"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M100,100 m-95,0 a95,95 0,1 1,190 0 a95,95 0,1 1,-190 0" />
+
+    <!-- Inner circle -->
+    <path
+        android:strokeColor="#2064C8FF"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"
+        android:pathData="M100,100 m-70,0 a70,70 0,1 1,140 0 a70,70 0,1 1,-140 0" />
+
+    <!-- N tick mark (top) -->
+    <path android:fillColor="#FF4444" android:pathData="M99,5 L101,5 L101,20 L99,20 Z" />
+    <!-- S tick mark (bottom) -->
+    <path android:fillColor="#80FFFFFF" android:pathData="M99,180 L101,180 L101,195 L99,195 Z" />
+    <!-- E tick mark (right) -->
+    <path android:fillColor="#80FFFFFF" android:pathData="M180,99 L195,99 L195,101 L180,101 Z" />
+    <!-- W tick mark (left) -->
+    <path android:fillColor="#80FFFFFF" android:pathData="M5,99 L20,99 L20,101 L5,101 Z" />
+
+    <!-- NE tick -->
+    <path android:fillColor="#40FFFFFF" android:pathData="M166,27 L168,29 L140,57 L138,55 Z" />
+    <!-- SE tick -->
+    <path android:fillColor="#40FFFFFF" android:pathData="M166,173 L168,171 L140,143 L138,145 Z" />
+    <!-- SW tick -->
+    <path android:fillColor="#40FFFFFF" android:pathData="M34,173 L32,171 L60,143 L62,145 Z" />
+    <!-- NW tick -->
+    <path android:fillColor="#40FFFFFF" android:pathData="M34,27 L32,29 L60,57 L62,55 Z" />
+
+    <!-- Minor tick marks at 30 deg intervals -->
+    <!-- 30 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M147,10 L149,13 L148,14 L146,11 Z" />
+    <!-- 60 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M187,51 L190,53 L189,54 L186,52 Z" />
+    <!-- 120 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M187,149 L190,147 L189,146 L186,148 Z" />
+    <!-- 150 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M147,190 L149,187 L148,186 L146,189 Z" />
+    <!-- 210 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M53,190 L51,187 L52,186 L54,189 Z" />
+    <!-- 240 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M13,149 L10,147 L11,146 L14,148 Z" />
+    <!-- 300 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M13,51 L10,53 L11,54 L14,52 Z" />
+    <!-- 330 deg -->
+    <path android:fillColor="#30FFFFFF" android:pathData="M53,10 L51,13 L52,14 L54,11 Z" />
+
+    <!-- North needle (red triangle pointing up) -->
+    <path
+        android:fillColor="#FF4444"
+        android:pathData="M100,30 L106,100 L100,90 L94,100 Z" />
+
+    <!-- South needle (dim white triangle pointing down) -->
+    <path
+        android:fillColor="#40FFFFFF"
+        android:pathData="M100,170 L94,100 L100,110 L106,100 Z" />
+
+    <!-- Center circle -->
+    <path
+        android:fillColor="#64C8FF"
+        android:pathData="M100,100 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0" />
+</vector>

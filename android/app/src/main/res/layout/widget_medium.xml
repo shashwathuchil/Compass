@@ -1,85 +1,170 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="8dp">
 
-    <!-- Heading display -->
-    <TextView
-        android:id="@+id/widget_heading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="0°"
-        android:textColor="#FFFFFF"
-        android:textSize="36sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-light" />
-
-    <!-- Direction label -->
-    <TextView
-        android:id="@+id/widget_direction"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:text="N"
-        android:textColor="#64C8FF"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:letterSpacing="0.1" />
-
-    <!-- Status text (shown when sensor unavailable) -->
-    <TextView
-        android:id="@+id/widget_status"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text=""
-        android:textColor="#FF9500"
-        android:textSize="10sp" />
-
-    <!-- Last updated -->
-    <TextView
-        android:id="@+id/widget_last_updated"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Never"
-        android:textColor="#80FFFFFF"
-        android:textSize="10sp" />
-
-    <!-- Action buttons row -->
+    <!-- Top bar: direction full name + status -->
     <LinearLayout
+        android:id="@+id/widget_top_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:orientation="horizontal">
+        android:layout_alignParentTop="true"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
 
-        <!-- Refresh button -->
+        <!-- Cardinal direction badge -->
+        <TextView
+            android:id="@+id/widget_direction_full"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="North"
+            android:textColor="#64C8FF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:fontFamily="sans-serif-medium" />
+
+        <!-- Sensor status indicator -->
+        <TextView
+            android:id="@+id/widget_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="●"
+            android:textColor="#4CD964"
+            android:textSize="10sp" />
+
+    </LinearLayout>
+
+    <!-- Compass visual area -->
+    <FrameLayout
+        android:id="@+id/widget_compass_area"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/widget_top_bar"
+        android:layout_above="@id/widget_bottom_bar"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="2dp">
+
+        <!-- Compass rose (rotated by provider) -->
+        <ImageView
+            android:id="@+id/widget_compass_rose"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/compass_rose"
+            android:contentDescription="Compass Rose"
+            android:scaleType="fitCenter"
+            android:padding="8dp" />
+
+        <!-- Fixed pointer at top: shows which direction the phone faces -->
+        <ImageView
+            android:id="@+id/widget_pointer"
+            android:layout_width="18dp"
+            android:layout_height="12dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="0dp"
+            android:src="@drawable/widget_pointer"
+            android:contentDescription="Direction pointer"
+            android:scaleType="fitCenter" />
+
+        <!-- "Pointing" label just below the pointer -->
+        <TextView
+            android:id="@+id/widget_pointing_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="▼"
+            android:textColor="#80FF4444"
+            android:textSize="6sp"
+            android:visibility="gone" />
+
+        <!-- Center overlay: heading degrees + direction -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/compass_center_bg"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/widget_heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0°"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-light"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/widget_direction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="N"
+                android:textColor="#64C8FF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:includeFontPadding="false" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Bottom bar: last updated + actions -->
+    <LinearLayout
+        android:id="@+id/widget_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <!-- Last updated -->
+        <TextView
+            android:id="@+id/widget_last_updated"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Updated: Never"
+            android:textColor="#60FFFFFF"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif" />
+
+        <!-- Refresh button (Amazon-style circular) -->
         <ImageButton
             android:id="@+id/widget_refresh_btn"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:layout_marginEnd="16dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/widget_refresh_btn_bg"
             android:contentDescription="Refresh"
-            android:src="@android:drawable/ic_popup_sync"
-            android:tint="#64C8FF" />
+            android:src="@drawable/ic_refresh"
+            android:scaleType="centerInside"
+            android:padding="4dp" />
 
-        <!-- Open app button -->
+        <!-- Open app button (circular to match refresh) -->
         <ImageButton
             android:id="@+id/widget_open_btn"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/widget_refresh_btn_bg"
             android:contentDescription="Open App"
-            android:src="@android:drawable/ic_menu_compass"
-            android:tint="#64C8FF" />
+            android:src="@drawable/ic_open_app"
+            android:scaleType="centerInside"
+            android:padding="4dp" />
 
     </LinearLayout>
 
-</LinearLayout>
+</RelativeLayout>

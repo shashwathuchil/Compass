@@ -1,17 +1,14 @@
 package com.compass.app.widgets
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.widget.RemoteViews
-import com.compass.app.R
 
 /**
  * AppWidgetProvider for compass home screen widgets.
- * Supports small, medium, and large widget sizes.
+ * Delegates smooth animation to WidgetAnimator singleton.
  * Handles refresh actions and app launch intents.
  */
 class CompassWidgetProvider : AppWidgetProvider() {
@@ -20,57 +17,18 @@ class CompassWidgetProvider : AppWidgetProvider() {
         const val ACTION_REFRESH = "com.compass.app.WIDGET_REFRESH"
         const val ACTION_OPEN_APP = "com.compass.app.WIDGET_OPEN_APP"
 
-        /** Static method to update a single widget */
-        fun updateWidget(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int) {
-            val dataManager = WidgetDataManager.getInstance(context)
-            val views = buildRemoteViews(context, dataManager)
-            appWidgetManager.updateAppWidget(widgetId, views)
+        /** Called by WidgetBridgePlugin when new heading data arrives */
+        fun updateWidgetAnimated(context: Context, heading: Float) {
+            val animator = WidgetAnimator.getInstance()
+            animator.setTargetHeading(context, heading)
         }
 
-        /** Build RemoteViews with current compass data */
-        private fun buildRemoteViews(context: Context, dataManager: WidgetDataManager): RemoteViews {
-            val views = RemoteViews(context.packageName, R.layout.widget_medium)
-
-            // Set heading data
+        /** Static update for non-animated refresh (e.g. system onUpdate) */
+        fun updateWidget(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int) {
+            val dataManager = WidgetDataManager.getInstance(context)
             val heading = dataManager.getHeading()
-            val direction = dataManager.getDirection()
-            val lastUpdated = dataManager.getFormattedLastUpdated()
-            val sensorAvailable = dataManager.isSensorAvailable()
-            val permissionsGranted = dataManager.isPermissionsGranted()
-
-            views.setTextViewText(R.id.widget_heading, "${heading.toInt()}°")
-            views.setTextViewText(R.id.widget_direction, direction)
-            views.setTextViewText(R.id.widget_last_updated, lastUpdated)
-
-            // Show/hide sensor status
-            if (!sensorAvailable || !permissionsGranted) {
-                views.setTextViewText(R.id.widget_status, "Sensor unavailable")
-            } else {
-                views.setTextViewText(R.id.widget_status, "")
-            }
-
-            // Refresh button intent
-            val refreshIntent = Intent(context, CompassWidgetProvider::class.java).apply {
-                action = ACTION_REFRESH
-            }
-            val refreshPending = PendingIntent.getBroadcast(
-                context, 0, refreshIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            views.setOnClickPendingIntent(R.id.widget_refresh_btn, refreshPending)
-
-            // Open app intent
-            val openIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)
-            if (openIntent != null) {
-                val openPending = PendingIntent.getActivity(
-                    context, 0, openIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                views.setOnClickPendingIntent(R.id.widget_open_btn, openPending)
-                views.setOnClickPendingIntent(R.id.widget_container, openPending)
-            }
-
-            return views
+            val animator = WidgetAnimator.getInstance()
+            animator.setTargetHeading(context, heading)
         }
     }
 
@@ -79,11 +37,11 @@ class CompassWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
+        // Trigger animated update with current stored heading
         val dataManager = WidgetDataManager.getInstance(context)
-        for (widgetId in appWidgetIds) {
-            val views = buildRemoteViews(context, dataManager)
-            appWidgetManager.updateAppWidget(widgetId, views)
-        }
+        val heading = dataManager.getHeading()
+        val animator = WidgetAnimator.getInstance()
+        animator.setTargetHeading(context, heading)
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -91,7 +49,6 @@ class CompassWidgetProvider : AppWidgetProvider() {
 
         when (intent.action) {
             ACTION_REFRESH -> {
-                // Refresh all widgets with current data
                 val appWidgetManager = AppWidgetManager.getInstance(context)
                 val widgetProvider = ComponentName(context, CompassWidgetProvider::class.java)
                 val widgetIds = appWidgetManager.getAppWidgetIds(widgetProvider)
@@ -108,10 +65,11 @@ class CompassWidgetProvider : AppWidgetProvider() {
     }
 
     override fun onEnabled(context: Context) {
-        // First widget placed - nothing extra needed
+        // First widget placed
     }
 
     override fun onDisabled(context: Context) {
-        // Last widget removed - cleanup if needed
+        // Last widget removed - stop animation and release resources
+        WidgetAnimator.getInstance().release()
     }
 }

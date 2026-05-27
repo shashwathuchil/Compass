@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="14dp"
+    android:viewportWidth="20"
+    android:viewportHeight="14">
+    <!-- Downward-pointing triangle: fixed at top, shows phone direction -->
+    <path
+        android:fillColor="#FF4444"
+        android:pathData="M10,14 L0,0 L20,0 Z" />
+    <!-- Bright edge highlight -->
+    <path
+        android:fillColor="#FF6666"
+        android:pathData="M10,11 L3,1 L17,1 Z" />
+</vector>

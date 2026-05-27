@@ -42,8 +42,8 @@ class WidgetBridgePlugin : Plugin() {
             permissionsGranted = permissionsGranted
         )
 
-        // Trigger widget update
-        updateAllWidgets()
+        // Trigger smooth animated widget update
+        CompassWidgetProvider.updateWidgetAnimated(context, heading.toFloat())
 
         call.resolve()
     }
@@ -152,12 +152,7 @@ class WidgetBridgePlugin : Plugin() {
     }
 
     private fun updateAllWidgets() {
-        val appWidgetManager = AppWidgetManager.getInstance(context)
-        val widgetProvider = ComponentName(context, CompassWidgetProvider::class.java)
-        val widgetIds = appWidgetManager.getAppWidgetIds(widgetProvider)
-
-        for (widgetId in widgetIds) {
-            CompassWidgetProvider.updateWidget(context, appWidgetManager, widgetId)
-        }
+        val heading = dataManager.getHeading()
+        CompassWidgetProvider.updateWidgetAnimated(context, heading)
     }
 }

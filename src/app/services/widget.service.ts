@@ -10,7 +10,6 @@ export class WidgetService {
   private readonly state = inject(StateService);
   private listeners: PluginListenerHandle[] = [];
   private syncInterval: ReturnType<typeof setInterval> | null = null;
-  private lastSyncedData: string = '';
 
   /** Callback when widget requests refresh */
   onRefreshRequested: (() => void) | null = null;
@@ -24,14 +23,9 @@ export class WidgetService {
   /** Sync current compass data to all widgets */
   async syncData(): Promise<void> {
     const data = this.state.widgetData();
-    const serialized = JSON.stringify(data);
-
-    // Skip if data hasn't changed
-    if (serialized === this.lastSyncedData) return;
 
     try {
       await WidgetBridge.syncWidgetData(data);
-      this.lastSyncedData = serialized;
     } catch {
       // Widget sync is non-critical, don't error the UI
     }
@@ -85,12 +79,12 @@ export class WidgetService {
 
   /** Start automatic periodic sync */
   private startAutoSync(): void {
-    // Sync every 2 seconds when app is in foreground
+    // Sync heading data to native side every 500ms; native side handles smooth animation
     this.syncInterval = setInterval(() => {
-      if (this.state.isInForeground() && this.state.isActive()) {
+      if (this.state.isActive()) {
         this.syncData();
       }
-    }, 2000);
+    }, 500);
   }
 
   /** Register native event listeners */

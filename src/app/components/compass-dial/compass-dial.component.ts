@@ -206,6 +206,7 @@ export class CompassDialComponent {
   /** Track accumulated rotation to avoid 360° spin at 0° boundary */
   private accumulatedRotation = signal(0);
   private previousHeading = 0;
+  private initialized = false;
 
   /** Dial rotation - rotates opposite to heading so north points to indicator */
   readonly dialRotation = computed(() => `rotate(${this.accumulatedRotation()}deg)`);
@@ -214,19 +215,28 @@ export class CompassDialComponent {
     // Update accumulated rotation when heading changes
     effect(() => {
       const currentHeading = this.state.currentDegrees();
-      const delta = currentHeading - this.previousHeading;
 
-      // Handle wrap-around at 0°/360° boundary
-      if (delta > 180) {
-        this.accumulatedRotation.update(r => r - (360 - delta));
-      } else if (delta < -180) {
-        this.accumulatedRotation.update(r => r + (360 + delta));
-      } else {
-        this.accumulatedRotation.update(r => r - delta);
+      if (!this.initialized) {
+        // First reading: jump directly, no animation
+        this.initialized = true;
+        this.previousHeading = currentHeading;
+        this.accumulatedRotation.set(-currentHeading);
+        return;
       }
 
+      let delta = currentHeading - this.previousHeading;
+
+      // Handle wrap-around at 0°/360° boundary (shortest path)
+      if (delta > 180) {
+        delta -= 360;
+      } else if (delta < -180) {
+        delta += 360;
+      }
+
+      // Negate: dial rotates opposite to heading change
+      this.accumulatedRotation.update(r => r - delta);
       this.previousHeading = currentHeading;
-    });
+    }, { allowSignalWrites: true });
   }
 
   private generateMarks(): Array<{ degree: number; isMajor: boolean; isCardinal: boolean; label: string }> {
