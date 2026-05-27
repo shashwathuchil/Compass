@@ -1,0 +1,7 @@
+{
+  "name": "compass",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
