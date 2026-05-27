@@ -1,0 +1,222 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.compass.app"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="36" />
+10
+11    <!-- Sensor permissions -->
+12    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+12-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:5:5-85
+12-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:5:22-82
+13
+14    <!-- Notification permission (Android 13+) -->
+15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+15-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:8:5-77
+15-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:8:22-74
+16
+17    <!-- Foreground service for background sensor updates -->
+18    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+18-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:11:5-77
+18-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:11:22-74
+19
+20    <!-- Internet for web view -->
+21    <uses-permission android:name="android.permission.INTERNET" />
+21-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:14:5-67
+21-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:14:22-64
+22
+23    <!-- Hardware features (optional - app works without but with degraded experience) -->
+24    <uses-feature
+24-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:17:5-93
+25        android:name="android.hardware.sensor.compass"
+25-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:17:19-65
+26        android:required="false" />
+26-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:17:66-90
+27    <uses-feature
+27-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:18:5-99
+28        android:name="android.hardware.sensor.accelerometer"
+28-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:18:19-71
+29        android:required="false" />
+29-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:18:72-96
+30    <uses-feature
+30-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:19:5-95
+31        android:name="android.hardware.sensor.gyroscope"
+31-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:19:19-67
+32        android:required="false" />
+32-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:19:68-92
+33
+34    <uses-permission android:name="android.permission.VIBRATE" />
+34-->[:capacitor-haptics] /Users/shashwath/Documents/personal/compass/node_modules/@capacitor/haptics/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-66
+34-->[:capacitor-haptics] /Users/shashwath/Documents/personal/compass/node_modules/@capacitor/haptics/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:22-63
+35
+36    <permission
+36-->[androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:22:5-24:47
+37        android:name="com.compass.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+37-->[androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:23:9-81
+38        android:protectionLevel="signature" />
+38-->[androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
+39
+40    <uses-permission android:name="com.compass.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+40-->[androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
+40-->[androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:26:22-94
+41
+42    <application
+42-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:21:5-67:19
+43        android:allowBackup="true"
+43-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:22:9-35
+44        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+44-->[androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:28:18-86
+45        android:debuggable="true"
+46        android:extractNativeLibs="false"
+47        android:icon="@mipmap/ic_launcher"
+47-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:23:9-43
+48        android:label="@string/app_name"
+48-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:24:9-41
+49        android:roundIcon="@mipmap/ic_launcher_round"
+49-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:25:9-54
+50        android:supportsRtl="true"
+50-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:26:9-35
+51        android:testOnly="true"
+52        android:theme="@style/AppTheme" >
+52-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:27:9-40
+53
+54        <!-- Main Activity -->
+55        <activity
+55-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:30:9-40:20
+56            android:name="com.compass.app.MainActivity"
+56-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:31:13-41
+57            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+57-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:32:13-129
+58            android:exported="true"
+58-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:33:13-36
+59            android:launchMode="singleTask"
+59-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:34:13-44
+60            android:theme="@style/AppTheme.NoActionBar" >
+60-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:35:13-56
+61            <intent-filter>
+61-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:36:13-39:29
+62                <action android:name="android.intent.action.MAIN" />
+62-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:37:17-69
+62-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:37:25-66
+63
+64                <category android:name="android.intent.category.LAUNCHER" />
+64-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:38:17-77
+64-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:38:27-74
+65            </intent-filter>
+66        </activity>
+67
+68        <!-- Widget Provider - Small -->
+69        <receiver
+69-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:43:9-54:20
+70            android:name="com.compass.app.widgets.CompassWidgetProvider"
+70-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:44:13-58
+71            android:exported="true"
+71-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:45:13-36
+72            android:label="Compass Small" >
+72-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:46:13-42
+73            <intent-filter>
+73-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:47:13-50:29
+74                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+74-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:48:17-84
+74-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:48:25-81
+75                <action android:name="com.compass.app.WIDGET_REFRESH" />
+75-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:49:17-73
+75-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:49:25-70
+76            </intent-filter>
+77
+78            <meta-data
+78-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:51:13-53:62
+79                android:name="android.appwidget.provider"
+79-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:52:17-58
+80                android:resource="@xml/widget_medium_info" />
+80-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:53:17-59
+81        </receiver>
+82
+83        <!-- Provider for web content -->
+84        <provider
+85            android:name="androidx.core.content.FileProvider"
+85-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:58:13-62
+86            android:authorities="com.compass.app.fileprovider"
+86-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:59:13-64
+87            android:exported="false"
+87-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:60:13-37
+88            android:grantUriPermissions="true" >
+88-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:61:13-47
+89            <meta-data
+89-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:62:13-64:54
+90                android:name="android.support.FILE_PROVIDER_PATHS"
+90-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:63:17-67
+91                android:resource="@xml/file_paths" />
+91-->/Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:64:17-51
+92        </provider>
+93        <provider
+93-->[androidx.emoji2:emoji2:1.3.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/7b4ec0d7c4f581905dad1dd9419dfb9e/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+94            android:name="androidx.startup.InitializationProvider"
+94-->[androidx.emoji2:emoji2:1.3.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/7b4ec0d7c4f581905dad1dd9419dfb9e/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:25:13-67
+95            android:authorities="com.compass.app.androidx-startup"
+95-->[androidx.emoji2:emoji2:1.3.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/7b4ec0d7c4f581905dad1dd9419dfb9e/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:26:13-68
+96            android:exported="false" >
+96-->[androidx.emoji2:emoji2:1.3.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/7b4ec0d7c4f581905dad1dd9419dfb9e/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:27:13-37
+97            <meta-data
+97-->[androidx.emoji2:emoji2:1.3.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/7b4ec0d7c4f581905dad1dd9419dfb9e/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+98                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+98-->[androidx.emoji2:emoji2:1.3.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/7b4ec0d7c4f581905dad1dd9419dfb9e/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:30:17-75
+99                android:value="androidx.startup" />
+99-->[androidx.emoji2:emoji2:1.3.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/7b4ec0d7c4f581905dad1dd9419dfb9e/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:31:17-49
+100            <meta-data
+100-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/a1ecbf11959d1e55b4e58350f88f1763/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+101                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+101-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/a1ecbf11959d1e55b4e58350f88f1763/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+102                android:value="androidx.startup" />
+102-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/a1ecbf11959d1e55b4e58350f88f1763/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+103            <meta-data
+103-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+104                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+104-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+105                android:value="androidx.startup" />
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+106        </provider>
+107
+108        <receiver
+108-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+109            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+109-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+110            android:directBootAware="false"
+110-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+111            android:enabled="true"
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+112            android:exported="true"
+112-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+113            android:permission="android.permission.DUMP" >
+113-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+114            <intent-filter>
+114-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+115                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+115-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+115-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+116            </intent-filter>
+117            <intent-filter>
+117-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+118                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+118-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+118-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+119            </intent-filter>
+120            <intent-filter>
+120-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+121                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+121-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+121-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+122            </intent-filter>
+123            <intent-filter>
+123-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+124                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+124-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+124-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/967b1df0fb495ed454f795bb2ce838cb/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+125            </intent-filter>
+126        </receiver>
+127    </application>
+128
+129</manifest>

@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "com.compass.app-debug-35:/xml_widget_large_info.xml.flat",
+        "source": "com.compass.app-main-37:/xml/widget_large_info.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/xml_widget_medium_info.xml.flat",
+        "source": "com.compass.app-main-37:/xml/widget_medium_info.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/xml_config.xml.flat",
+        "source": "com.compass.app-main-37:/xml/config.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/xml_file_paths.xml.flat",
+        "source": "com.compass.app-main-37:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/layout_widget_large.xml.flat",
+        "source": "com.compass.app-main-37:/layout/widget_large.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/layout_widget_medium.xml.flat",
+        "source": "com.compass.app-main-37:/layout/widget_medium.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/drawable_widget_background.xml.flat",
+        "source": "com.compass.app-main-37:/drawable/widget_background.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/layout_widget_small.xml.flat",
+        "source": "com.compass.app-main-37:/layout/widget_small.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/xml_widget_small_info.xml.flat",
+        "source": "com.compass.app-main-37:/xml/widget_small_info.xml"
+    },
+    {
+        "merged": "com.compass.app-debug-35:/drawable_widget_button_bg.xml.flat",
+        "source": "com.compass.app-main-37:/drawable/widget_button_bg.xml"
+    }
+]

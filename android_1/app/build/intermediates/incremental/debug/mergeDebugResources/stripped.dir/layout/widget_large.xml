@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Compass icon area -->
+    <ImageView
+        android:id="@+id/widget_compass_icon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Compass"
+        android:src="@android:drawable/ic_menu_compass"
+        android:tint="#64C8FF" />
+
+    <!-- Heading display -->
+    <TextView
+        android:id="@+id/widget_heading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="0°"
+        android:textColor="#FFFFFF"
+        android:textSize="44sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-thin" />
+
+    <!-- Direction label -->
+    <TextView
+        android:id="@+id/widget_direction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="North"
+        android:textColor="#64C8FF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.15" />
+
+    <!-- Status text -->
+    <TextView
+        android:id="@+id/widget_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text=""
+        android:textColor="#FF9500"
+        android:textSize="11sp" />
+
+    <!-- Separator -->
+    <View
+        android:layout_width="60dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="#2064C8FF" />
+
+    <!-- Last updated -->
+    <TextView
+        android:id="@+id/widget_last_updated"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Updated: Never"
+        android:textColor="#80FFFFFF"
+        android:textSize="11sp" />
+
+    <!-- Sensor availability -->
+    <TextView
+        android:id="@+id/widget_sensor_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Sensor: Active"
+        android:textColor="#804CD964"
+        android:textSize="10sp" />
+
+    <!-- Action buttons row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <!-- Refresh button -->
+        <ImageButton
+            android:id="@+id/widget_refresh_btn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="24dp"
+            android:background="@drawable/widget_button_bg"
+            android:contentDescription="Refresh"
+            android:src="@android:drawable/ic_popup_sync"
+            android:tint="#64C8FF"
+            android:padding="8dp" />
+
+        <!-- Open app button -->
+        <ImageButton
+            android:id="@+id/widget_open_btn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/widget_button_bg"
+            android:contentDescription="Open App"
+            android:src="@android:drawable/ic_menu_compass"
+            android:tint="#64C8FF"
+            android:padding="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>
