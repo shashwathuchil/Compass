@@ -9,6 +9,7 @@
 
     <!-- Foreground service for background sensor updates -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!-- Internet for web view -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -54,6 +55,12 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_medium_info" />
         </receiver>
+
+        <!-- Background sensor service for widget updates -->
+        <service
+            android:name=".widgets.WidgetSensorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

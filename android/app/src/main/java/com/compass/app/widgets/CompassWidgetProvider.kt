@@ -37,6 +37,9 @@ class CompassWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray
     ) {
+        // Ensure background sensor service is running
+        ensureSensorServiceRunning(context)
+
         // Trigger animated update with current stored heading
         val dataManager = WidgetDataManager.getInstance(context)
         val heading = dataManager.getHeading()
@@ -49,6 +52,8 @@ class CompassWidgetProvider : AppWidgetProvider() {
 
         when (intent.action) {
             ACTION_REFRESH -> {
+                // Ensure sensor service is running on refresh
+                ensureSensorServiceRunning(context)
                 val appWidgetManager = AppWidgetManager.getInstance(context)
                 val widgetProvider = ComponentName(context, CompassWidgetProvider::class.java)
                 val widgetIds = appWidgetManager.getAppWidgetIds(widgetProvider)
@@ -65,11 +70,22 @@ class CompassWidgetProvider : AppWidgetProvider() {
     }
 
     override fun onEnabled(context: Context) {
-        // First widget placed
+        // First widget placed - start background sensor service
+        WidgetSensorService.start(context)
     }
 
     override fun onDisabled(context: Context) {
-        // Last widget removed - stop animation and release resources
+        // Last widget removed - stop sensor service and release resources
+        WidgetSensorService.stop(context)
         WidgetAnimator.getInstance().release()
+    }
+
+    /** Ensure the sensor service is running whenever widgets are active */
+    private fun ensureSensorServiceRunning(context: Context) {
+        try {
+            WidgetSensorService.start(context)
+        } catch (e: Exception) {
+            // Service may already be running or can't start in current state
+        }
     }
 }
