@@ -1,5 +1,5 @@
 /** Compass dial component - the rotating compass face with cardinal markers */
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject, computed, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StateService } from '../../services/state.service';
 
@@ -203,11 +203,31 @@ export class CompassDialComponent {
   readonly direction = this.state.cardinalDirection;
   readonly displayDegrees = computed(() => Math.round(this.state.currentDegrees()));
 
+  /** Track accumulated rotation to avoid 360° spin at 0° boundary */
+  private accumulatedRotation = signal(0);
+  private previousHeading = 0;
+
   /** Dial rotation - rotates opposite to heading so north points to indicator */
-  readonly dialRotation = computed(() => {
-    const degrees = this.state.currentDegrees();
-    return `rotate(${-degrees}deg)`;
-  });
+  readonly dialRotation = computed(() => `rotate(${this.accumulatedRotation()}deg)`);
+
+  constructor() {
+    // Update accumulated rotation when heading changes
+    effect(() => {
+      const currentHeading = this.state.currentDegrees();
+      const delta = currentHeading - this.previousHeading;
+
+      // Handle wrap-around at 0°/360° boundary
+      if (delta > 180) {
+        this.accumulatedRotation.update(r => r - (360 - delta));
+      } else if (delta < -180) {
+        this.accumulatedRotation.update(r => r + (360 + delta));
+      } else {
+        this.accumulatedRotation.update(r => r - delta);
+      }
+
+      this.previousHeading = currentHeading;
+    });
+  }
 
   private generateMarks(): Array<{ degree: number; isMajor: boolean; isCardinal: boolean; label: string }> {
     const marks = [];
