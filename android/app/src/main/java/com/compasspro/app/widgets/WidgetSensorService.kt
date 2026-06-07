@@ -1,4 +1,4 @@
-package com.compass.app.widgets
+package com.compasspro.app.widgets
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -16,7 +16,7 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import androidx.core.app.NotificationCompat
-import com.compass.app.R
+import com.compasspro.app.R
 
 /**
  * Background service that reads compass sensors natively and pushes

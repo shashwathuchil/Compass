@@ -59,7 +59,7 @@
     <!-- App Groups for widget data sharing -->
     <key>com.apple.security.application-groups</key>
     <array>
-        <string>group.com.compass.app.widget</string>
+        <string>group.com.compasspro.app.widget</string>
     </array>
 </dict>
 </plist>

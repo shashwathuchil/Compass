@@ -146,7 +146,7 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/shas
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:22:9-35
 	android:theme
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:27:9-40
-activity#com.compass.app.MainActivity
+activity#com.compasspro.app.MainActivity
 ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:30:9-40:20
 	android:launchMode
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:34:13-44
@@ -168,7 +168,7 @@ category#android.intent.category.LAUNCHER
 ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:38:17-77
 	android:name
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:38:27-74
-receiver#com.compass.app.widgets.CompassWidgetProvider
+receiver#com.compasspro.app.widgets.CompassWidgetProvider
 ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:43:9-54:20
 	android:label
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:46:13-42
@@ -176,13 +176,13 @@ ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/Andr
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:45:13-36
 	android:name
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:44:13-58
-intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE+action:name:com.compass.app.WIDGET_REFRESH
+intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE+action:name:com.compasspro.app.WIDGET_REFRESH
 ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:47:13-50:29
 action#android.appwidget.action.APPWIDGET_UPDATE
 ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:48:17-84
 	android:name
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:48:25-81
-action#com.compass.app.WIDGET_REFRESH
+action#com.compasspro.app.WIDGET_REFRESH
 ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:49:17-73
 	android:name
 		ADDED from /Users/shashwath/Documents/personal/compass/android/app/src/main/AndroidManifest.xml:49:25-70
@@ -348,7 +348,7 @@ ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-miles
 		ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
 	android:name
 		ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:23:9-81
-permission#com.compass.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+permission#com.compasspro.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
 		ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
@@ -358,7 +358,7 @@ uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:26:22-94
-uses-permission#com.compass.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission#com.compasspro.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.17.0] /Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/dc172a45ac705734614962dba1ef9003/transformed/core-1.17.0/AndroidManifest.xml:26:22-94

@@ -1,4 +1,4 @@
-package com.compass.app.plugins
+package com.compasspro.app.plugins
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -6,8 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Build
-import com.compass.app.widgets.CompassWidgetProvider
-import com.compass.app.widgets.WidgetDataManager
+import com.compasspro.app.widgets.CompassWidgetProvider
+import com.compasspro.app.widgets.WidgetDataManager
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.compass.app-mergeDebugResources-33:/values-v31/values-v31.xml",
+            "outputFile": "com.compasspro.app-mergeDebugResources-33:/values-v31/values-v31.xml",
             "map": [
                 {
                     "source": "/Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/8bcc1a5f8ace4e000abcde943a9540ea/transformed/jetified-core-splashscreen-1.0.1/res/values-v31/values-v31.xml",

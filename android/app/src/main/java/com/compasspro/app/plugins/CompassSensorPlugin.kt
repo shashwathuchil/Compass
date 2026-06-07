@@ -1,4 +1,4 @@
-package com.compass.app.plugins
+package com.compasspro.app.plugins
 
 import android.content.Context
 import android.hardware.Sensor

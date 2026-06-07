@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Compass</string>
     <string name="title_activity_main">Compass</string>
-    <string name="package_name">com.compass.app</string>
-    <string name="custom_url_scheme">com.compass.app</string>
+    <string name="package_name">com.compasspro.app</string>
+    <string name="custom_url_scheme">com.compasspro.app</string>
     <string name="widget_small_description">Small compass widget showing heading and direction</string>
     <string name="widget_medium_description">Medium compass widget with heading, direction, and refresh</string>
     <string name="widget_large_description">Large compass widget with full details and controls</string>

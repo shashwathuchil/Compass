@@ -1,4 +1,4 @@
-package com.compass.app.widgets
+package com.compasspro.app.widgets
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -10,7 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
-import com.compass.app.R
+import com.compasspro.app.R
 
 /**
  * Smooth compass widget animator.

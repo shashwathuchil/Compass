@@ -1,4 +1,4 @@
-package com.compass.app.plugins
+package com.compasspro.app.plugins
 
 import android.Manifest
 import android.content.Intent

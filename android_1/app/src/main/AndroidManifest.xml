@@ -46,7 +46,7 @@
             android:label="Compass Small">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.compass.app.WIDGET_REFRESH" />
+                <action android:name="com.compasspro.app.WIDGET_REFRESH" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

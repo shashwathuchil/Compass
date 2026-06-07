@@ -1,4 +1,4 @@
-package com.compass.app.widgets
+package com.compasspro.app.widgets
 
 import android.content.Context
 import android.content.SharedPreferences

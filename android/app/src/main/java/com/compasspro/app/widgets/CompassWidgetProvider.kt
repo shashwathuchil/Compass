@@ -1,4 +1,4 @@
-package com.compass.app.widgets
+package com.compasspro.app.widgets
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -14,8 +14,8 @@ import android.content.Intent
 class CompassWidgetProvider : AppWidgetProvider() {
 
     companion object {
-        const val ACTION_REFRESH = "com.compass.app.WIDGET_REFRESH"
-        const val ACTION_OPEN_APP = "com.compass.app.WIDGET_OPEN_APP"
+        const val ACTION_REFRESH = "com.compasspro.app.WIDGET_REFRESH"
+        const val ACTION_OPEN_APP = "com.compasspro.app.WIDGET_OPEN_APP"
 
         /** Called by WidgetBridgePlugin when new heading data arrives */
         fun updateWidgetAnimated(context: Context, heading: Float) {

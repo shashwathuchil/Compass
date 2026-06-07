@@ -1,8 +1,8 @@
 # Compass App ProGuard Rules
 
 # Keep Capacitor plugin classes
--keep class com.compass.app.plugins.** { *; }
--keep class com.compass.app.widgets.** { *; }
+-keep class com.compasspro.app.plugins.** { *; }
+-keep class com.compasspro.app.widgets.** { *; }
 
 # Keep Capacitor framework
 -keep class com.getcapacitor.** { *; }

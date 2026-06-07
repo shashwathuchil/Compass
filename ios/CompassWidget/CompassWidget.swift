@@ -24,7 +24,7 @@ struct CompassWidgetData {
     )
 
     static func fromUserDefaults() -> CompassWidgetData {
-        let defaults = UserDefaults(suiteName: "group.com.compass.app.widget")
+        let defaults = UserDefaults(suiteName: "group.com.compasspro.app.widget")
         let heading = defaults?.double(forKey: "heading") ?? 0
         let direction = defaults?.string(forKey: "direction") ?? "N"
         let lastUpdatedMs = defaults?.double(forKey: "lastUpdated") ?? 0

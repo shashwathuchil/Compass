@@ -1,4 +1,4 @@
-package com.compass.app.widgets
+package com.compasspro.app.widgets
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -7,7 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
-import com.compass.app.R
+import com.compasspro.app.R
 
 /**
  * AppWidgetProvider for compass home screen widgets.
@@ -17,8 +17,8 @@ import com.compass.app.R
 class CompassWidgetProvider : AppWidgetProvider() {
 
     companion object {
-        const val ACTION_REFRESH = "com.compass.app.WIDGET_REFRESH"
-        const val ACTION_OPEN_APP = "com.compass.app.WIDGET_OPEN_APP"
+        const val ACTION_REFRESH = "com.compasspro.app.WIDGET_REFRESH"
+        const val ACTION_OPEN_APP = "com.compasspro.app.WIDGET_OPEN_APP"
 
         /** Static method to update a single widget */
         fun updateWidget(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int) {

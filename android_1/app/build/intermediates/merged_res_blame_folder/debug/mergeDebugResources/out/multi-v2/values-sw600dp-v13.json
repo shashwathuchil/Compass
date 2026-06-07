@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.compass.app-mergeDebugResources-33:/values-sw600dp-v13/values-sw600dp-v13.xml",
+            "outputFile": "com.compasspro.app-mergeDebugResources-33:/values-sw600dp-v13/values-sw600dp-v13.xml",
             "map": [
                 {
                     "source": "/Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/0fd6156365f32f02e31fd29a8d6e6480/transformed/appcompat-1.7.1/res/values-sw600dp-v13/values-sw600dp-v13.xml",

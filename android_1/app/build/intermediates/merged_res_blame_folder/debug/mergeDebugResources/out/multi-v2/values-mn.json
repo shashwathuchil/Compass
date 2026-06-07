@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.compass.app-mergeDebugResources-33:/values-mn/values-mn.xml",
+            "outputFile": "com.compasspro.app-mergeDebugResources-33:/values-mn/values-mn.xml",
             "map": [
                 {
                     "source": "/Users/shashwath/.gradle/caches/9.0-milestone-1/transforms/e0eca5993267cc7757e6cb9b643deeb3/transformed/material-1.12.0/res/values-mn/values-mn.xml",

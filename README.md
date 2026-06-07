@@ -124,7 +124,7 @@ After `cap sync`, ensure the following in Android Studio:
 ## iOS Build Notes
 
 1. **Info.plist**: Includes `NSMotionUsageDescription` and background modes
-2. **App Groups**: Configure `group.com.compass.app.widget` for widget data sharing
+2. **App Groups**: Configure `group.com.compasspro.app.widget` for widget data sharing
 3. **Widget Extension**: Add CompassWidget target in Xcode
 4. **Capabilities**: Enable Background Modes (Location, Processing)
 

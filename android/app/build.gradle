@@ -5,10 +5,10 @@ android {
     kotlinOptions {
         jvmTarget = '21'
     }
-    namespace = "com.compass.app"
+    namespace = "com.compasspro.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.compass.app"
+        applicationId "com.compasspro.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

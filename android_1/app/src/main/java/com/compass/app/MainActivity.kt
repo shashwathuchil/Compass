@@ -1,10 +1,10 @@
-package com.compass.app
+package com.compasspro.app
 
 import android.os.Bundle
 import com.getcapacitor.BridgeActivity
-import com.compass.app.plugins.CompassSensorPlugin
-import com.compass.app.plugins.PermissionBridgePlugin
-import com.compass.app.plugins.WidgetBridgePlugin
+import com.compasspro.app.plugins.CompassSensorPlugin
+import com.compasspro.app.plugins.PermissionBridgePlugin
+import com.compasspro.app.plugins.WidgetBridgePlugin
 
 /**
  * Main Activity - registers custom Capacitor plugins.

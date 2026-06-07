@@ -22,7 +22,7 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getWidgetInfo", returnType: CAPPluginReturnPromise)
     ]
 
-    private let WIDGET_DATA_SUITE = "group.com.compass.app.widget"
+    private let WIDGET_DATA_SUITE = "group.com.compasspro.app.widget"
 
     // MARK: - Sync Widget Data
 
